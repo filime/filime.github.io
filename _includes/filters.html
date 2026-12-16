@@ -1,0 +1,7 @@
+<div class="vendor-filters" role="group" aria-label="제품 및 유형별 필터">
+  <button class="vendor-chip" type="button" data-vendor-filter="all" aria-pressed="true">All <span>{{ site.data.disclosures | size }}</span></button>
+  {% for filter in page.filters %}
+    {% assign items = site.data.disclosures | where: 'vendor', filter.vendor %}
+    <button class="vendor-chip" type="button" data-vendor-filter="{{ filter.vendor }}" aria-pressed="false">{{ filter.label }} <span>{{ items | size }}</span></button>
+  {% endfor %}
+</div>

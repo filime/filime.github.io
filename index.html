@@ -1,210 +1,183 @@
 ---
 layout: home
+filters:
+  - { vendor: smart-ship, label: Smart Ship }
+  - { vendor: wordpress, label: WordPress }
+  - { vendor: frappe, label: Frappe LMS }
+  - { vendor: oneuptime, label: OneUptime }
+  - { vendor: bug-bounty, label: Bug Bounty }
 ---
+{% assign bounty = site.data.disclosures | where: 'vendor', 'bug-bounty' %}
+{% assign cves = site.data.disclosures | where_exp: 'item', "item.vendor != 'bug-bounty'" %}
 
-<nav class="section-nav-fixed" aria-label="Section navigation">
-  <a data-section-link href="#work-experience"><span class="section-nav-dot"></span><span class="section-nav-label">Work Experience</span></a>
-  <a data-section-link href="#education"><span class="section-nav-dot"></span><span class="section-nav-label">Education</span></a>
-  <a data-section-link href="#research-group"><span class="section-nav-dot"></span><span class="section-nav-label">Research Group</span></a>
-  <a data-section-link href="#publications"><span class="section-nav-dot"></span><span class="section-nav-label">Publications</span></a>
-  <a data-section-link href="#ctf-awards"><span class="section-nav-dot"></span><span class="section-nav-label">CTF Awards</span></a>
-  <a data-section-link href="#vulnerabilities"><span class="section-nav-dot"></span><span class="section-nav-label">Vulnerabilities</span></a>
-  <a data-section-link href="#talks"><span class="section-nav-dot"></span><span class="section-nav-label">Talks</span></a>
-</nav>
-
-<div class="floating-controls">
-  <div class="theme-control">
-    <button type="button" data-theme-toggle aria-label="테마 전환"><span data-theme-icon aria-hidden="true">☀</span></button>
+<section id="profile" aria-label="프로필">
+  <div class="identity">
+    <h1>{{ site.profile.name | escape }} <span>(JeongHo Kim)</span></h1>
+    <div class="alias"><span>aka. <b>{{ site.profile.handle | escape }}</b></span><i></i><a href="#work-experience">{% include icon.html name='briefcase-business' %}ENKI · RedOps 2팀</a></div>
   </div>
-</div>
-
-<button class="pdf-export" type="button" data-print-page><span aria-hidden="true">⇩</span>PDF로 내보내기</button>
-
-<div class="resume-main">
-  <section class="intro-section">
-    <div class="intro-row">
-      <div class="profile-photo-wrap">
-        <img src="{{ site.profile.avatar | relative_url }}" alt="김정호" width="112" height="112" fetchpriority="high" decoding="async">
-      </div>
-      <div class="intro-copy">
-        <h1><span class="intro-name-ko">김정호</span> <span class="intro-name-en">(JeongHo Kim)</span></h1>
-        <p class="intro-alias">aka. filime</p>
-        <p class="intro-role">Web/App Penetration Tester &amp; Security Researcher &amp; CTF Player</p>
-        <p class="intro-summary">Security Researcher focused on Web/App Penetration Testing, Vulnerability Research, and AI Agent-based Black-box Pentesting automation.</p>
-        <ul class="intro-highlights">
+  <div class="pictured">
+    <div class="portrait"><img fetchpriority="high" width="180" height="180" alt="filime GitHub 프로필" src="{{ site.profile.avatar | relative_url }}"></div>
+  </div>
+  <div class="bio">
+    <p class="roles">{{ site.profile.role | escape }}</p>
+    <details class="bio-read">
+      <summary><span class="closed">소개 더보기</span><span class="opened">소개 접기</span>{% include icon.html name='chevron-down' %}</summary>
+      <div class="extra">
+        <p lang="en">Security Researcher focused on Web/App Penetration Testing, Vulnerability Research, and AI Agent-based Black-box Pentesting automation.</p>
+        <ul>
           <li>다양한 환경에서 다수의 웹/앱 모의해킹 프로젝트 수행 경험</li>
           <li>CVE/KVE/FVE/NBB 취약점 연구 및 제보 성과 보유</li>
           <li>DEFCON, CodeGate, CCE 등 국내외 CTF 본선 진출 경험</li>
         </ul>
       </div>
-      <div class="social-actions" aria-label="프로필 링크">
-        <a href="https://github.com/filime" target="_blank" rel="noopener noreferrer"><span class="social-icon social-icon--github" aria-hidden="true"></span>GitHub</a>
-        <a href="https://filime.tistory.com" target="_blank" rel="noopener noreferrer"><span class="social-icon social-icon--tistory" aria-hidden="true"></span>Blog</a>
-        <a href="https://www.linkedin.com/in/jeongho-kim-9a314b2b6/" target="_blank" rel="noopener noreferrer"><span class="social-icon social-icon--linkedin" aria-hidden="true"></span>LinkedIn</a>
-      </div>
-      <div class="social-actions hall-of-fame-links" aria-label="Hall of Fame 링크">
-        <a href="https://bugbounty.naver.com/hall-of-fame" target="_blank" rel="noopener noreferrer"><img class="hall-of-fame-icon" src="https://s.pstatic.net/static/www/nFavicon96.png" alt="" width="16" height="16" loading="lazy" decoding="async">Naver Hall of Fame</a>
-        <a href="https://bugbounty.toss.im/ranking" target="_blank" rel="noopener noreferrer"><img class="hall-of-fame-icon" src="https://toss.im/favicon.ico" alt="" width="16" height="16" loading="lazy" decoding="async">Toss Hall of Fame</a>
-      </div>
+    </details>
+  </div>
+  <div class="connections">
+    <div class="social">
+      <a href="https://github.com/filime" target="_blank" rel="noopener noreferrer"><span class="brandmark" aria-hidden="true">{% include_relative assets/icons/github.svg %}</span>GitHub</a>
+      <a href="https://filime.tistory.com" target="_blank" rel="noopener noreferrer"><span class="brandmark" aria-hidden="true">{% include_relative assets/icons/tistory.svg %}</span>Blog</a>
+      <a href="https://www.linkedin.com/in/jeongho-kim-9a314b2b6/" target="_blank" rel="noopener noreferrer"><span class="brandmark" aria-hidden="true">{% include_relative assets/icons/linkedin.svg %}</span>LinkedIn</a>
     </div>
-  </section>
-
-  <section id="work-experience" class="resume-section reveal" aria-labelledby="work-title">
-    <h2 id="work-title" class="resume-heading"><span></span>Work Experience</h2>
-    <div class="timeline-wrap">
-      <div class="timeline-line" aria-hidden="true"></div>
-      <div class="timeline-items">
-        <article class="timeline-item">
-          <div class="timeline-date-row"><span>2026년 11월 - 현재</span></div>
-          <h3>선임연구원</h3>
-          <p class="timeline-org">ENKI · RedOps 2팀</p>
-          <ul class="timeline-list">
-            <li>웹/앱 모의해킹, 모의침투 및 Red Teaming 수행</li>
-            <li>금융, 통신, 공공, 대학 등 다양한 기업 및 기관 대상 웹/앱 모의해킹 수행 경험 보유</li>
-            <li>취약점 식별, 진단 시나리오 작성, 고객사 대응, 취약점 검증, 보고서 작성, 사업 계획서 작성, 인력 관리와 같은 실무 및 사업 관리 전반의 경험 보유</li>
-            <li>로컬 파일 다운로드, 인증/인가 우회, 대량 개인정보 탈취, RCE, S3 버킷 자원 변조 등 실 서비스 대상 취약점 식별 및 고도화 경험</li>
-            <li>0/1-day 취약점 분석 및 오픈소스 보안 연구</li>
-          </ul>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-date-row"><span>2024년 03월 - 2026년 10월 (2년 8개월)</span></div>
-          <h3>책임연구원</h3>
-          <p class="timeline-org">스틸리언 · 컨설팅 본부 모의해킹 팀</p>
-          <ul class="timeline-list">
-            <li>금융, 통신, 공공, 대학 등 다양한 기업 및 기관 대상 웹/앱 모의해킹 수행 경험 보유</li>
-            <li>취약점 식별, 진단 시나리오 작성, 고객사 대응, 취약점 검증, 보고서 작성, 사업 계획서 작성, 인력 관리와 같은 실무 및 사업 관리 전반의 경험 보유</li>
-            <li>로컬 파일 다운로드, 인증/인가 우회, 대량 개인정보 탈취, RCE, S3 버킷 자원 변조 등 실 서비스 대상 취약점 식별 및 고도화 경험</li>
-            <li>0/1-day 취약점 분석 및 오픈소스 보안 연구</li>
-          </ul>
-        </article>
-      </div>
+    <div class="fame">
+      <a href="https://bugbounty.naver.com/hall-of-fame" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/icons/vendors/naver.png' | relative_url }}" alt="" width="15" height="15">Naver Hall of Fame</a>
+      <a href="https://bugbounty.toss.im/ranking" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/icons/vendors/toss.png' | relative_url }}" alt="" width="17" height="17">Toss Hall of Fame</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="education" class="resume-section reveal" aria-labelledby="education-title">
-    <h2 id="education-title" class="resume-heading"><span></span>Education</h2>
-    <div class="timeline-wrap">
-      <div class="timeline-line" aria-hidden="true"></div>
-      <div class="timeline-items">
-        <article class="timeline-item education-item">
-          <div class="timeline-date-row"><span>2020년 03월 - 2027년 02월</span></div>
-          <h3>소프트웨어학부 정보보호학과</h3>
-          <p class="timeline-org">세종대학교</p>
-        </article>
-        <article class="timeline-item education-item">
-          <div class="timeline-date-row"><span>2023년 07월 - 2024년 01월</span></div>
-          <h3>Best of the Best 12기</h3>
-          <p class="timeline-org">취약점 분석 트랙 수료</p>
-          <ul class="timeline-list">
-            <li>Smart Ship IoT Vulnerability Analysis 프로젝트 참여</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+<nav class="metrics" aria-label="분야별 성과">
+  <a href="#cve-kve"><strong>{{ cves | size }}</strong><span>CVE &amp; KVE</span>{% include icon.html name='arrow-up-right' %}</a>
+  <a href="#bug-bounty"><strong>{{ bounty | size }}</strong><span>Bug Bounty</span>{% include icon.html name='arrow-up-right' %}</a>
+  <a href="#ctf-awards"><strong>{{ site.data.awards | size }}</strong><span>CTF Awards</span>{% include icon.html name='arrow-up-right' %}</a>
+  <a href="#publications"><strong>{{ site.data.publications | size }}</strong><span>Publications</span>{% include icon.html name='arrow-up-right' %}</a>
+</nav>
 
-  <section id="research-group" class="resume-section reveal" aria-labelledby="research-group-title">
-    <h2 id="research-group-title" class="resume-heading"><span></span>Research Group</h2>
-    <div class="timeline-wrap">
-      <div class="timeline-line" aria-hidden="true"></div>
-      <div class="timeline-items">
-        <article class="timeline-item">
-          <div class="timeline-date-row"><span>2026년 01월 - 현재</span></div>
-          <h3><a href="https://rewritelab.org/#team" target="_blank" rel="noopener noreferrer">Rewrite Lab ↗</a></h3>
-          <p class="timeline-org">Researcher · @filime</p>
-          <ul class="timeline-list">
-            <li>Global Web Security Research Group</li>
-            <li>Web Security · CTF · Pentesting</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="resume" id="work-experience" aria-labelledby="exp-title">
+  <h2 id="exp-title">Work Experience</h2>
+  <div class="positions">
+    <article class="position current">
+      <div class="employer"><h3>ENKI</h3><span class="now">재직 중</span></div>
+      <p class="dates"><time datetime="2026-11">2026.11</time> — 현재</p>
+      <p class="dept">RedOps 2팀 <i>·</i> 선임연구원</p>
+      <p class="scope">웹/앱 모의해킹 · 모의침투 · Red Teaming</p>
+      <details>
+        <summary><span class="closed">상세 업무 보기</span><span class="opened">상세 업무 접기</span>{% include icon.html name='chevron-down' %}</summary>
+        <ul>
+          <li>웹/앱 모의해킹, 모의침투 및 Red Teaming 수행</li>
+          <li>금융, 통신, 공공, 대학 등 다양한 기업 및 기관 대상 웹/앱 모의해킹 수행 경험 보유</li>
+          <li>취약점 식별, 진단 시나리오 작성, 고객사 대응, 취약점 검증, 보고서 작성, 사업 계획서 작성, 인력 관리와 같은 실무 및 사업 관리 전반의 경험 보유</li>
+          <li>로컬 파일 다운로드, 인증/인가 우회, 대량 개인정보 탈취, RCE, S3 버킷 자원 변조 등 실 서비스 대상 취약점 식별 및 고도화 경험</li>
+          <li>0/1-day 취약점 분석 및 오픈소스 보안 연구</li>
+        </ul>
+      </details>
+    </article>
+    <article class="position">
+      <div class="employer"><h3>스틸리언 <span>(STEALIEN)</span></h3></div>
+      <p class="dates"><time datetime="2024-03">2024.03</time> — <time datetime="2026-10">2026.10</time> <span>(2년 8개월)</span></p>
+      <p class="dept">컨설팅 본부 모의해킹 팀 <i>·</i> 책임연구원</p>
+      <p class="scope">웹/앱 모의해킹 · 프로젝트 관리 · 오픈소스 보안 연구</p>
+      <details>
+        <summary><span class="closed">상세 업무 보기</span><span class="opened">상세 업무 접기</span>{% include icon.html name='chevron-down' %}</summary>
+        <ul>
+          <li>금융, 통신, 공공, 대학 등 다양한 기업 및 기관 대상 웹/앱 모의해킹 수행 경험 보유</li>
+          <li>취약점 식별, 진단 시나리오 작성, 고객사 대응, 취약점 검증, 보고서 작성, 사업 계획서 작성, 인력 관리와 같은 실무 및 사업 관리 전반의 경험 보유</li>
+          <li>로컬 파일 다운로드, 인증/인가 우회, 대량 개인정보 탈취, RCE, S3 버킷 자원 변조 등 실 서비스 대상 취약점 식별 및 고도화 경험</li>
+          <li>0/1-day 취약점 분석 및 오픈소스 보안 연구</li>
+        </ul>
+      </details>
+    </article>
+  </div>
+</section>
 
-  <section id="publications" class="resume-section reveal" aria-labelledby="publications-title">
-    <h2 id="publications-title" class="resume-heading"><span></span>Publications</h2>
-    <div class="talk-list">
+<section id="education" class="resume" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <div class="timeline-items">
+    <article class="timeline-item education-item">
+      <div class="timeline-date-row"><span>2020년 03월 - 2027년 02월</span></div>
+      <h3>소프트웨어학부 정보보호학과</h3>
+      <p class="timeline-org">세종대학교</p>
+    </article>
+    <article class="timeline-item education-item">
+      <div class="timeline-date-row"><span>2023년 07월 - 2024년 01월</span></div>
+      <h3>Best of the Best 12기</h3>
+      <p class="timeline-org">취약점 분석 트랙 수료</p>
+      <ul class="timeline-list">
+        <li>Smart Ship IoT Vulnerability Analysis 프로젝트 참여</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="research-group" class="resume" aria-labelledby="research-group-title">
+  <h2 id="research-group-title">Research Group</h2>
+  <div class="timeline-items">
+    <article class="timeline-item">
+      <div class="timeline-date-row"><span>2026년 01월 - 현재</span></div>
+      <h3><a href="https://rewritelab.org/#team" target="_blank" rel="noopener noreferrer">Rewrite Lab {% include icon.html name='arrow-up-right' %}</a></h3>
+      <p class="timeline-org">Researcher · @filime</p>
+      <ul class="timeline-list">
+        <li>Global Web Security Research Group</li>
+        <li>Web Security · CTF · Pentesting</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="resume" id="publications" aria-labelledby="publications-title">
+  <h2 id="publications-title">Publications</h2>
+  <div class="talk-list">
+    {% for paper in site.data.publications %}
       <article class="talk-card">
         <div>
-          <h3><a href="https://rewritelab.org/researchs/9" target="_blank" rel="noopener noreferrer">[ENG] Deep Dive into 2025 Security ↗</a></h3>
-          <p>Rewrite Lab · Authors: One, TCP/IP, filime</p>
+          <h3><a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }} {% include icon.html name='arrow-up-right' %}</a></h3>
+          <p>{{ paper.byline | escape }}</p>
         </div>
-        <time datetime="2026-03-09">2026.03.09</time>
+        <time datetime="{{ paper.date }}">{{ paper.date | date: "%Y.%m.%d" }}</time>
       </article>
-    </div>
-  </section>
+    {% endfor %}
+  </div>
+</section>
 
-  <section id="ctf-awards" class="resume-section reveal" aria-labelledby="ctf-title">
-    <h2 id="ctf-title" class="resume-heading"><span></span>CTF Awards</h2>
-    <div class="award-grid">
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2026</span><h3>DEFCON CTF 34</h3></div><span class="award-badge award-badge--finalist">Finalist</span></div><p>Team: The Seoul Sauna Shogunate / Finalist</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2026</span><h3>CODEGATE</h3></div><span class="award-badge award-badge--contributor">Contributor</span></div><p>Team: RubiyaLab Expedition / 본선 진출 기여</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2025</span><h3>DEFCON CTF 33</h3></div><span class="award-badge award-badge--rank">10th</span></div><p>Team: Cold Fusion / Finalist 10th</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2025</span><h3>SecureX Challenge</h3></div><span class="award-badge award-badge--finalist">Finalist</span></div><p>Team: 박현 폭발 / Finalist</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2025</span><h3>WHITEHATCONTEST</h3></div><span class="award-badge award-badge--finalist">Finalist</span></div><p>Team: 휴머니스트관제병 / Finalist</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2025</span><h3>CODEGATE</h3></div><span class="award-badge award-badge--contributor">Contributor</span></div><p>Team: 경희로운 세종대왕 / 본선 진출 기여</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2024</span><h3>HSPACE Partners League</h3></div><span class="award-badge award-badge--bronze">3rd</span></div><p>Team: SecurityFactorial / Finalist 3rd</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2024</span><h3>TS 보안 허점을 찾아라</h3></div><span class="award-badge award-badge--commendation">장려상</span></div><p>Team: 철강회사2 / 장려상</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2024</span><h3>CCE</h3></div><span class="award-badge award-badge--finalist">Finalist</span></div><p>Team: 웹해커다모엿다 / 일반부 Finalist</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2024</span><h3>HACKTHEON</h3></div><span class="award-badge award-badge--finalist">Finalist</span></div><p>Team: 바쿠쌉꿀빠 / Finalist</p></article>
-      <article class="award-card"><div class="award-head"><div><span class="award-year">2023</span><h3>CODEGATE</h3></div><span class="award-badge award-badge--finalist">Finalist</span></div><p>Team: Security Factorial / 대학부 Finalist</p></article>
-    </div>
-  </section>
+<section class="resume" id="ctf-awards" aria-labelledby="ctf-title">
+  <h2 id="ctf-title">CTF Awards</h2>
+  <div class="award-grid">
+    {% for award in site.data.awards %}
+      <article class="award-card">
+        <span class="award-year">{{ award.year }}</span>
+        <h3>{{ award.name | escape }}</h3>
+        <p>{{ award.team | escape }}</p>
+        <span class="award-badge award-badge--{{ award.badge }}">{{ award.place | escape }}</span>
+      </article>
+    {% endfor %}
+  </div>
+</section>
 
-  <section id="vulnerabilities" class="resume-section reveal" aria-labelledby="vuln-title">
-    <h2 id="vuln-title" class="resume-heading compact"><span></span>Disclosed Vulnerabilities</h2>
-    <div class="vendor-filters" role="toolbar" aria-label="Filter by vendor">
-      <button class="vendor-chip active" type="button" data-vendor-filter="all">All <span>26</span></button>
-      <button class="vendor-chip" type="button" data-vendor-filter="smart-ship">Smart Ship <span>7</span></button>
-      <button class="vendor-chip" type="button" data-vendor-filter="wordpress">WordPress <span>4</span></button>
-      <button class="vendor-chip" type="button" data-vendor-filter="frappe">Frappe LMS <span>2</span></button>
-      <button class="vendor-chip" type="button" data-vendor-filter="oneuptime">OneUptime <span>1</span></button>
-      <button class="vendor-chip" type="button" data-vendor-filter="bug-bounty">Bug Bounty <span>12</span></button>
-    </div>
+<section class="resume" id="vulnerabilities" aria-labelledby="vuln-title">
+  <h2 id="vuln-title">Disclosed Vulnerabilities</h2>
+  {% include filters.html %}
 
-    <div class="vuln-group" data-vuln-group>
-      <h3 class="vuln-group-title">CVE &amp; KVE <span>14</span></h3>
-      <div class="vuln-list">
-        <details class="vuln-card" data-vendor="oneuptime"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2026-34840</h3><span class="vuln-type">OneUptime</span></div><span class="vuln-arrow">⌄</span></div><p>OneUptime 취약점 평가 및 검증</p></summary><div class="vuln-details"><p>AI로 식별한 취약점을 협업하여 취약점 유효성 평가 기여</p></div></details>
-        <details class="vuln-card" data-vendor="frappe"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2026-26977</h3><span class="vuln-type">Frappe LMS</span></div><span class="vuln-arrow">⌄</span></div><p>Frappe Learning Management System 취약점 연구</p></summary><div class="vuln-details"><p>오픈소스 LMS의 웹 보안 취약점을 분석하고 제보했습니다.</p></div></details>
-        <details class="vuln-card" data-vendor="frappe"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2026-26031</h3><span class="vuln-type">Frappe LMS</span></div><span class="vuln-arrow">⌄</span></div><p>Frappe Learning Management System 취약점 연구</p></summary><div class="vuln-details"><p>오픈소스 LMS의 웹 보안 취약점을 분석하고 제보했습니다.</p></div></details>
-        <details class="vuln-card" data-vendor="wordpress"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://wordpress.org/wp-includes/images/w-logo-blue.png" alt="WordPress" width="22" height="22" loading="lazy" decoding="async"></span><h3>CVE-2024-38701</h3><span class="vuln-type">WordPress Plugin</span></div><span class="vuln-arrow">⌄</span></div><p>Wordpress Plugin 취약점 분석 및 보고</p></summary><div class="vuln-details"><p>Academy LMS 2.0.4 이하에서 Academy Instructor 권한 사용자가 접근 통제를 우회해 상위 권한 작업을 수행할 수 있는 취약점입니다. 2.0.5에서 수정되었습니다.</p></div></details>
-        <details class="vuln-card" data-vendor="wordpress"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://wordpress.org/wp-includes/images/w-logo-blue.png" alt="WordPress" width="22" height="22" loading="lazy" decoding="async"></span><h3>CVE-2024-37557</h3><span class="vuln-type">WordPress Plugin</span></div><span class="vuln-arrow">⌄</span></div><p>Wordpress Plugin 취약점 분석 및 보고</p></summary><div class="vuln-details"><p>WP Cookie Law Info 1.1 이하에서 관리자 권한 사용자가 저장형 XSS 페이로드를 삽입해 페이지 방문자의 브라우저에서 악성 스크립트를 실행할 수 있는 취약점입니다.</p></div></details>
-        <details class="vuln-card" data-vendor="wordpress"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://wordpress.org/wp-includes/images/w-logo-blue.png" alt="WordPress" width="22" height="22" loading="lazy" decoding="async"></span><h3>CVE-2024-37266</h3><span class="vuln-type">WordPress Plugin</span></div><span class="vuln-arrow">⌄</span></div><p>Wordpress Plugin 취약점 분석 및 보고</p></summary><div class="vuln-details"><p>Tutor LMS 2.7.1 이하에서 관리자 권한 사용자가 경로 순회를 통해 서버의 로컬 파일을 포함·열람할 수 있는 취약점입니다. 2.7.2에서 수정되었습니다.</p></div></details>
-        <details class="vuln-card" data-vendor="wordpress"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://wordpress.org/wp-includes/images/w-logo-blue.png" alt="WordPress" width="22" height="22" loading="lazy" decoding="async"></span><h3>CVE-2024-35732</h3><span class="vuln-type">WordPress Plugin</span></div><span class="vuln-arrow">⌄</span></div><p>Wordpress Plugin 취약점 분석 및 보고</p></summary><div class="vuln-details"><p>YITH Custom Login 1.7.0 이하에서 관리자 권한 사용자가 저장형 XSS 페이로드를 삽입해 페이지 방문자의 브라우저에서 악성 스크립트를 실행할 수 있는 취약점입니다. 1.7.1에서 수정되었습니다.</p></div></details>
-        <details class="vuln-card" data-vendor="smart-ship"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2023-44857</h3><span class="vuln-type">IoT Security</span></div><span class="vuln-arrow">⌄</span></div><p>Smart Ship IoT 제품 취약점 분석 및 공개</p></summary><div class="vuln-details"><p>Smart Ship IoT Vulnerability Analysis 프로젝트 진행 간 식별 취약점</p></div></details>
-        <details class="vuln-card" data-vendor="smart-ship"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2023-44856</h3><span class="vuln-type">IoT Security</span></div><span class="vuln-arrow">⌄</span></div><p>Smart Ship IoT 제품 취약점 분석 및 공개</p></summary><div class="vuln-details"><p>Smart Ship IoT Vulnerability Analysis 프로젝트 진행 간 식별 취약점</p></div></details>
-        <details class="vuln-card" data-vendor="smart-ship"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2023-44855</h3><span class="vuln-type">IoT Security</span></div><span class="vuln-arrow">⌄</span></div><p>Smart Ship IoT 제품 취약점 분석 및 공개</p></summary><div class="vuln-details"><p>Smart Ship IoT Vulnerability Analysis 프로젝트 진행 간 식별 취약점</p></div></details>
-        <details class="vuln-card" data-vendor="smart-ship"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2023-44854</h3><span class="vuln-type">IoT Security</span></div><span class="vuln-arrow">⌄</span></div><p>Smart Ship IoT 제품 취약점 분석 및 공개</p></summary><div class="vuln-details"><p>Smart Ship IoT Vulnerability Analysis 프로젝트 진행 간 식별 취약점</p></div></details>
-        <details class="vuln-card" data-vendor="smart-ship"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2023-44853</h3><span class="vuln-type">IoT Security</span></div><span class="vuln-arrow">⌄</span></div><p>Smart Ship IoT 제품 취약점 분석 및 공개</p></summary><div class="vuln-details"><p>Smart Ship IoT Vulnerability Analysis 프로젝트 진행 간 식별 취약점</p></div></details>
-        <details class="vuln-card" data-vendor="smart-ship"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">C</span><h3>CVE-2023-44852</h3><span class="vuln-type">IoT Security</span></div><span class="vuln-arrow">⌄</span></div><p>Smart Ship IoT 제품 취약점 분석 및 공개</p></summary><div class="vuln-details"><p>Smart Ship IoT Vulnerability Analysis 프로젝트 진행 간 식별 취약점</p></div></details>
-        <details class="vuln-card" data-vendor="smart-ship"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon">K</span><h3>KVE-2023-5675</h3><span class="vuln-type">IoT Security</span></div><span class="vuln-arrow">⌄</span></div><p>Smart Ship IoT 제품 취약점 분석 및 공개</p></summary><div class="vuln-details"><p>Best of the Best 12기 프로젝트 진행 간, 발견</p></div></details>
-      </div>
+  <div class="vuln-group" data-vuln-group id="cve-kve">
+    <h3 class="vuln-group-title">CVE &amp; KVE <span>{{ cves | size }}</span></h3>
+    <div class="vuln-list">
+      {% for item in cves %}
+        {% include disclosure.html report=item %}
+      {% endfor %}
     </div>
+  </div>
 
-    <div class="vuln-group" data-vuln-group>
-      <h3 class="vuln-group-title">Bug Bounty &amp; Others <span>12</span></h3>
-      <div class="vuln-list">
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://toss.im/favicon.ico" alt="TOSS" width="22" height="22" loading="lazy" decoding="async"></span><h3>TBB-26422</h3><span class="vuln-type">TOSS</span></div><span class="vuln-arrow">⌄</span></div><p>XSS</p></summary><div class="vuln-details"><p>TOSS · XSS</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://s.pstatic.net/static/www/nFavicon96.png" alt="NAVER" width="22" height="22" loading="lazy" decoding="async"></span><h3>NBB-2026-0419</h3><span class="vuln-type">Naver</span></div><span class="vuln-arrow">⌄</span></div><p>IDOR</p></summary><div class="vuln-details"><p>Naver · IDOR</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://s.pstatic.net/static/www/nFavicon96.png" alt="NAVER" width="22" height="22" loading="lazy" decoding="async"></span><h3>NBB-2026-0300</h3><span class="vuln-type">Naver</span></div><span class="vuln-arrow">⌄</span></div><p>IDOR</p></summary><div class="vuln-details"><p>Naver · IDOR</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://s.pstatic.net/static/www/nFavicon96.png" alt="NAVER" width="22" height="22" loading="lazy" decoding="async"></span><h3>NBB-2026-0253</h3><span class="vuln-type">Naver</span></div><span class="vuln-arrow">⌄</span></div><p>CSRF</p></summary><div class="vuln-details"><p>Naver · CSRF</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://findthegap.co.kr/favicon.ico" alt="FindtheGap" width="22" height="22" loading="lazy" decoding="async"></span><h3>FVE-2025-da7a-70028</h3><span class="vuln-type">FindtheGap</span></div><span class="vuln-arrow">⌄</span></div><p>IDOR</p></summary><div class="vuln-details"><p>FindtheGap · IDOR</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://findthegap.co.kr/favicon.ico" alt="FindtheGap" width="22" height="22" loading="lazy" decoding="async"></span><h3>FVE-2025-da7a-70027</h3><span class="vuln-type">FindtheGap</span></div><span class="vuln-arrow">⌄</span></div><p>Account Takeover</p></summary><div class="vuln-details"><p>FindtheGap · Account Takeover</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://findthegap.co.kr/favicon.ico" alt="FindtheGap" width="22" height="22" loading="lazy" decoding="async"></span><h3>FVE-2025-da7a-69980</h3><span class="vuln-type">FindtheGap</span></div><span class="vuln-arrow">⌄</span></div><p>DOM XSS</p></summary><div class="vuln-details"><p>FindtheGap · DOM XSS</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://findthegap.co.kr/favicon.ico" alt="FindtheGap" width="22" height="22" loading="lazy" decoding="async"></span><h3>FVE-2025-da7a-69974</h3><span class="vuln-type">FindtheGap</span></div><span class="vuln-arrow">⌄</span></div><p>DOM XSS</p></summary><div class="vuln-details"><p>FindtheGap · DOM XSS</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://findthegap.co.kr/favicon.ico" alt="FindtheGap" width="22" height="22" loading="lazy" decoding="async"></span><h3>FVE-2025-da7a-69143</h3><span class="vuln-type">FindtheGap</span></div><span class="vuln-arrow">⌄</span></div><p>Hard Coded Credential</p></summary><div class="vuln-details"><p>FindtheGap · Hard Coded Credential</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://findthegap.co.kr/favicon.ico" alt="FindtheGap" width="22" height="22" loading="lazy" decoding="async"></span><h3>FVE-2024-da7a-69142</h3><span class="vuln-type">FindtheGap</span></div><span class="vuln-arrow">⌄</span></div><p>Reflected XSS</p></summary><div class="vuln-details"><p>FindtheGap · Reflected XSS</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://findthegap.co.kr/favicon.ico" alt="FindtheGap" width="22" height="22" loading="lazy" decoding="async"></span><h3>FVE-2024-da7a-67122</h3><span class="vuln-type">FindtheGap</span></div><span class="vuln-arrow">⌄</span></div><p>Open Redirect</p></summary><div class="vuln-details"><p>FindtheGap · Open Redirect</p></div></details>
-        <details class="vuln-card" data-vendor="bug-bounty"><summary><div class="vuln-top"><div class="vuln-meta"><span class="vendor-icon vendor-icon--logo"><img src="https://findthegap.co.kr/favicon.ico" alt="FindtheGap" width="22" height="22" loading="lazy" decoding="async"></span><h3>FVE-2024-da7a-65525</h3><span class="vuln-type">FindtheGap</span></div><span class="vuln-arrow">⌄</span></div><p>IDOR</p></summary><div class="vuln-details"><p>FindtheGap · IDOR</p></div></details>
-      </div>
+  <div class="vuln-group" data-vuln-group id="bug-bounty">
+    <h3 class="vuln-group-title">Bug Bounty &amp; Others <span>{{ bounty | size }}</span></h3>
+    <div class="vuln-list">
+      {% for item in bounty %}
+        {% include disclosure.html report=item %}
+      {% endfor %}
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="talks" class="resume-section reveal" aria-labelledby="talks-title">
-    <h2 id="talks-title" class="resume-heading"><span></span>Talks</h2>
-    <div class="talk-list">
-      <article class="talk-card"><div><h3>“Zero부터 시작하는 웹해커의 취뽀하기” <span>(한국어)</span></h3><p>제13회 레몬 세미나</p></div><time>2024</time></article>
-    </div>
-  </section>
-</div>
+<section id="talks" class="resume" aria-labelledby="talks-title">
+  <h2 id="talks-title">Talks</h2>
+  <div class="talk-list">
+    <article class="talk-card"><div><h3>“Zero부터 시작하는 웹해커의 취뽀하기” <span>(한국어)</span></h3><p>제13회 레몬 세미나</p></div><time>2024</time></article>
+  </div>
+</section>

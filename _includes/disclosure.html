@@ -1,0 +1,26 @@
+{% assign report = include.report %}
+{% assign logo = nil %}
+{% case report.product %}
+  {% when 'WordPress Plugin' %}{% assign logo = 'wp.png' %}
+  {% when 'TOSS' %}{% assign logo = 'toss.png' %}
+  {% when 'Naver' %}{% assign logo = 'naver.png' %}
+  {% when 'FindtheGap' %}{% assign logo = 'ftg.ico' %}
+{% endcase %}
+<details class="vuln-card" data-vendor="{{ report.vendor }}">
+  <summary>
+    <span class="vuln-meta">
+      {% if logo %}
+        <span class="vendor-icon vendor-icon--logo">
+          <img src="{{ '/assets/icons/vendors/' | append: logo | relative_url }}" alt="" width="22" height="22" loading="lazy" decoding="async">
+        </span>
+      {% else %}
+        <span class="vendor-icon" aria-hidden="true">{{ report.id | slice: 0 }}</span>
+      {% endif %}
+      <strong>{{ report.id | escape }}</strong>
+      <span class="vuln-type">{{ report.product | escape }}</span>
+    </span>
+    <span class="vuln-label">{{ report.summary | escape }}</span>
+    {% include icon.html name='chevron-down' %}
+  </summary>
+  <div class="vuln-details"><p>{{ report.description | escape }}</p></div>
+</details>

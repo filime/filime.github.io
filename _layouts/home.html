@@ -1,4 +1,30 @@
 ---
 layout: default
 ---
-{{ content }}
+<a class="skip" href="#profile">본문으로 이동</a>
+<header class="mast">
+  <div class="shell topbar">
+    <a class="wordmark" href="#top" aria-label="filime 맨 위로">{% include icon.html name='terminal' %}filime</a>
+    <div class="tools">
+      <button class="pdf" type="button" aria-label="PDF로 내보내기" title="PDF로 내보내기">{% include icon.html name='download' %}PDF</button>
+      <button class="theme" data-theme-toggle type="button" aria-label="라이트 모드로 전환">{% include icon.html name='sun' %}{% include icon.html name='moon' %}</button>
+      <button class="toggle" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="navigation">{% include icon.html name='menu' %}{% include icon.html name='x' %}</button>
+    </div>
+    <nav id="navigation" aria-label="목차">
+      <a href="#work-experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#research-group">Research Group</a>
+      <a href="#publications">Publications</a>
+      <a href="#ctf-awards">CTF Awards</a>
+      <a href="#vulnerabilities">Vulnerabilities</a>
+      <a href="#talks">Talks</a>
+    </nav>
+  </div>
+</header>
+<main class="shell" id="main-content">
+  {{ content }}
+</main>
+<footer class="shell">
+  <a class="wordmark" href="#top">{% include icon.html name='terminal' %}filime</a>
+  <a href="#top">맨 위로 {% include icon.html name='arrow-up' %}</a>
+</footer>
